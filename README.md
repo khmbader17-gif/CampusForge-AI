@@ -9,6 +9,16 @@ A smart bilingual (Arabic and English) university platform that helps students t
 - بدون مفتاح تعمل المنصة كاملة ما عدا ميزات الذكاء الاصطناعي.
 - Each visitor can add their own Claude API key with the key button at the top. It is kept in their browser only and sent only to Anthropic. Without a key, everything except the AI features still works.
 
+## استوديو الاستدامة: أفكار فورية لأي شيء / Sustainability Studio: instant ideas for anything
+- اكتب أي شيء قديم بالعربية أو الإنجليزية (قوارير، كراتين، جوال قديم، إطار سيارة، نوى التمر، سعف النخيل…) فتظهر فورًا ست أفكار من ثلاثة أنواع: فكرة سريعة، واستخدام عملي، ومشروع تقني، مع ما تحتاجه والخطوات والمدة وأهداف التنمية المستدامة. تعمل المكتبة المدمجة دون ذكاء اصطناعي أو إنترنت، فيجرّبها أي محكّم من جواله.
+- تتعرف على 102 من الأشياء بأكثر من 1200 اسم بالعربية والإنجليزية (بالمفرد والجمع ومع «ال» وبدونها)، وفيها 128 فكرة. وإذا لم تعرف الشيء تسأل عن مادته (11 مادة) وتقترح ما يناسبها.
+- النفايات الخطرة (البطاريات، ومصابيح الفلورسنت، والمواد الكيميائية وغيرها) تُعلَّم، ولا تُقترح لها إلا أفكار الجمع والتخلص الآمن.
+- زر «أفكار أخرى» يأتي بأفكار جديدة دون تكرار، والمشروع التقني يصبح مشروعًا بضغطة يفهمه المحرك. ومع الذكاء الاصطناعي تُضاف أفكاره بعد أفكار المكتبة.
+- Type any old item in Arabic or English (bottles, cardboard boxes, an old phone, a car tyre, date seeds, palm fronds…) and six ideas appear at once in three kinds: a quick idea, a practical use and a tech project, with what you need, the steps, the time and the SDGs. The built-in library needs no AI and no internet, so any judge can try it on a phone.
+- It recognises 102 items by more than 1,200 Arabic and English names (singular or plural, with or without the article) and holds 128 ideas. For an item it does not know, it asks what it is made of (11 materials) and suggests ideas for that material.
+- Hazardous waste (batteries, fluorescent tubes, chemicals and more) is flagged and gets safe collection and disposal ideas only.
+- "More ideas" adds new ones without repeats, and a tech idea becomes a project the engine understands in one click. With AI, its ideas are added after the library's.
+
 ## بعد الكشف الدولي: ميزة لا يستخدمها أحد / After global discovery: a feature nobody uses
 - بعد البحث الدولي تحكم المنصة على فكرتك: موجودة، أو قريبة، أو غير مطابقة، وتذكر أقرب عمل ونسبة ما يغطيه من فكرتك.
 - ثم ترتّب ميزات جديدة لا يستخدمها أي عمل من الأعمال التي وُجدت، ويفحص محرك FGAR كل ميزة على مشروعك نفسه: التكلفة الإضافية، والأيام، والقطع الجديدة، وهل يبقى المشروع ضمن الميزانية والموعد.
