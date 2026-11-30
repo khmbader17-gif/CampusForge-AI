@@ -20,10 +20,10 @@ A smart bilingual (Arabic and English) university platform that helps students t
 - "More ideas" adds new ones without repeats, and a tech idea becomes a project the engine understands in one click. With AI, its ideas are added after the library's.
 
 ## الاكتشاف الدولي لأي فكرة / Global discovery for any idea
-- صف أي فكرة في «الاكتشاف الدولي»، دون اسم أو مشروع أو تصنيف، ثم اضغط «ابحث حول العالم»: تظهر الجامعات ومجموعات البحث وبراءات الاختراع والمشاريع مفتوحة المصدر والمنتجات المشابهة حول العالم، مع التحقق من مصدر كل عمل. لا يظهر في الصفحة اسم أي مشروع، ولا تُحفظ النتائج في مشروع.
+- صف أي فكرة في «الاكتشاف الدولي»، دون اسم أو مشروع أو تصنيف، واختر إن شئت أين تبحث (العالم كله، أو دول الخليج العربية، أو الشرق الأوسط وشمال أفريقيا، أو أوروبا، أو أمريكا الشمالية، أو أمريكا اللاتينية، أو آسيا والمحيط الهادئ، أو أفريقيا جنوب الصحراء)، ثم اضغط زر البحث: تظهر الجامعات ومجموعات البحث وبراءات الاختراع والمشاريع مفتوحة المصدر والمنتجات المشابهة حول العالم، مع التحقق من مصدر كل عمل. لا يظهر في الصفحة اسم أي مشروع، ولا تُحفظ النتائج في مشروع.
 - زر «حوّل فكرتي إلى مشروع» يفتح «مشروع جديد» وفيه الوصف، وزر «ابدأ مشروعًا من هذا» يبدأ مشروعًا من أحد الأعمال المكتشفة.
 - أما البحث الخاص بمشروع مفتوح (مع نسبة التغطية والميزات الجديدة التي يفحصها المحرك) فهو في «الأعمال المشابهة لهذا المشروع»، من التقرير أو من تحضير المناقشة.
-- In Global discovery, describe any idea, with no name, project or category, then press Search the world: similar university projects, research, patents, open-source projects and products from around the world appear, each with its source checked. No project name is shown, and the results are not saved into a project.
+- In Global discovery, describe any idea, with no name, project or category, optionally choose where to search (worldwide, the Gulf countries, the Middle East and North Africa, Europe, North America, Latin America, Asia and the Pacific, or Sub-Saharan Africa), then press Search: similar university projects, research, patents, open-source projects and products from around the world appear, each with its source checked. No project name is shown, and the results are not saved into a project.
 - "Turn my idea into a project" opens New project with the description, and "Start a project from this" starts one from a work that was found.
 - An open project's own search (its overlap with each work and the new features the engine checks) is under "Similar work for this project", from the report or defense preparation.
 
