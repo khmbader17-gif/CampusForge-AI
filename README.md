@@ -79,6 +79,10 @@ A smart bilingual (Arabic and English) university platform that helps students t
 - Practice with the answers hidden, mark each question "I can answer it" or "Practice again", keep the progress with the project, and print the questions and answers.
 - It needs no key and invents nothing: every answer comes from the engine's and the catalog's numbers.
 
+## اختيار الجامعة أو الكلية / Choosing the university or college
+- في «مشروع جديد» وفي إنشاء حساب الطالب تُختار الجامعة أو الكلية من قائمة بمؤسسات التعليم العالي في سلطنة عُمان (42 خيارًا: الجامعات الحكومية مع فروع جامعة التقنية والعلوم التطبيقية، والكليات والأكاديميات الحكومية، والجامعات الخاصة، والكليات الخاصة)، ويُكتب أي اسم آخر تحت «أخرى». ويملأ الاختيار الدولة بعُمان، ويظهر الاسم بلغة الصفحة.
+- In New project and the students' sign-up, the university or college is chosen from a list of Oman's higher education institutions (42 choices: public universities with the branches of the University of Technology and Applied Sciences, public colleges and academies, private universities and private colleges); any other name is typed under Other. A choice fills in Oman as the country, and the name shows in the page's language.
+
 ## صفحة الطلاب التجريبية / Students' page (demo)
 - رابط الطلاب: رابط الموقع مع ‎`#students`‎ في آخره، مثل `https://khmbader17-gif.github.io/CampusForge-AI/#students`.
 - من صفحة «أفكار الطلاب» ينشئ المسؤول حسابات الطلاب (أو حساب طالب تجريبي جاهز)، ويفتح استقبال الأفكار أو يغلقه، ويكتب رسالة للطلاب، ويراجع الأفكار ويرد عليها.
