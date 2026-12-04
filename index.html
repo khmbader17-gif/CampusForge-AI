@@ -1039,6 +1039,9 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .inst-field select,.auth-card .field select{width:100%}
 .inst-field input:not([hidden]),.auth-card .field select+input:not([hidden]){margin-top:2px}
 .inst-field [hidden],.auth-card [hidden]{display:none!important}
+
+/* a newer version of the site is on the server (platform.js) */
+.cf-update{position:fixed;bottom:16px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:12px;background:var(--panel);color:var(--text);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(10,20,50,.18);z-index:1000;font-size:14px}
 </style>
 </head>
 <body>
@@ -1174,8 +1177,8 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
         const r = mode === 'register' ? await H().api('POST', '/api/auth/register', { name: f('name'), institution: inst, email: f('email'), password: pw })
           : await H().api('POST', '/api/auth/login', staff ? { email: f('email'), password: pw, staff: true } : { email: f('email'), password: pw });
         if (r && r.pending) { err.className = 'form-err auth-ok'; err.textContent = T.pending; btn.disabled = false; return; }
-        if (staff) { location.replace((H().appHref || '/') + '#dashboard'); return; }
-        location.reload();
+        const go = () => (staff ? location.replace((H().appHref || '/') + '#dashboard') : location.reload());
+        if (H().demo) setTimeout(go, 200); else go();       // the demo keeps the session in this browser's storage: let it land first
       } catch (e) { err.textContent = T.err[e.code] || T.err.generic; btn.disabled = false; }
     });
   }
@@ -1888,7 +1891,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.addEventListener('click', f); };
     on('lk-lang', () => { let x = {}; try { x = JSON.parse(ls.get('cf.prefs') || '{}') || {}; } catch (e) { x = {}; } x.lang = Lg === 'ar' ? 'en' : 'ar'; ls.set('cf.prefs', JSON.stringify(x)); renderKey(mode); });
     on('lk-close', () => host.remove());
-    on('lk-skip', () => { ls.set(K.skip, '1'); location.reload(); });
+    on('lk-skip', () => { ls.set(K.skip, '1'); if (first && L.skipKey) L.skipKey(); else location.reload(); });   // carry on in place: no reload racing the saved choice
     on('lk-remove', () => { ls.del(K.key); ls.del(K.models); say(T.removed, true); setTimeout(() => location.reload(), 700); });
     document.getElementById('lk-web').addEventListener('change', ev => { if (!first && KEY) { ls.set(K.web, ev.target.checked ? '1' : '0'); L.config.webSearch = ev.target.checked; } });
     document.getElementById('lk-form').addEventListener('submit', async ev => {
@@ -1916,13 +1919,13 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
   if (PT && DEMO) {
     PT.host = { api: DEMO.api, config: { institution: '', allowSignup: true, allowedDomains: [] }, me: null, demo: true, isPortal: () => KIND === 'students',
       appHref: APP, reload: () => location.reload(),
-      signOut: async () => { try { await DEMO.api('POST', '/api/auth/logout', {}); } catch (e) { /* already signed out */ } location.reload(); } };
+      signOut: async () => { try { await DEMO.api('POST', '/api/auth/logout', {}); } catch (e) { /* already signed out */ } setTimeout(() => location.reload(), 200); } };
     /* moving between the platform, the students' page and the supervisors' sign-in starts the other one */
     window.addEventListener('hashchange', () => { if (pageKind() !== KIND) location.reload(); });
     /* a supervisor signing out, or signed out by the owner, goes back to the supervisors' sign-in on this tab */
     L.staffSignOut = async ended => {
       if (!ended) { try { await DEMO.api('POST', '/api/auth/logout', {}); } catch (e) { /* already signed out */ } }
-      location.replace(APP + '#supervisor');
+      setTimeout(() => location.replace(APP + '#supervisor'), 200);
     };
   }
   window.CF_PLATFORM_READY = PT && DEMO && KIND === 'students' ? (async () => {
@@ -1946,7 +1949,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     }
     if (KEY || ls.get(K.skip) === '1') return true;
     whenReady(() => renderKey('first'));
-    return new Promise(() => { /* the key screen reloads the page */ });
+    return new Promise(resolve => { L.skipKey = () => { L.skipKey = null; resolve(true); }; });   // a saved key reloads the page; "continue without" starts here
   })();
 }());
 </script>
@@ -13618,6 +13621,7 @@ Object.assign(L.S, {
   ai_l_bad: ['Use whole numbers from 0 to 100000.', 'استخدم أعدادًا صحيحة من 0 إلى 100000.'],
   ai_l_note: ['Requests the AI service refused (no credit, a rejected key) do not count.', 'لا تُحتسب الطلبات التي رفضتها خدمة الذكاء الاصطناعي (لعدم وجود رصيد أو لرفض المفتاح).'],
   ai_l_from_env: ['Until you save, the server settings apply (AI_DAILY_LIMIT, AI_DAILY_TOTAL).', 'إلى أن تحفظ، تسري إعدادات الخادم (AI_DAILY_LIMIT وAI_DAILY_TOTAL).'],
+  db_temp_banner: ['The server cannot reach its database, so it is running on a temporary copy: accounts and ideas made now are lost when it restarts. In Render, open the database: a free one stops 30 days after it was made.', 'لا يصل الخادم إلى قاعدة بياناته، فهو يعمل الآن على نسخة مؤقتة: الحسابات والأفكار الجديدة تُفقد عند إعادة تشغيله. افتح قاعدة البيانات في Render، فالمجانية تتوقف بعد 30 يومًا من إنشائها.'],
   ai_banner: ['AI features are off: no key is set on the server yet.', 'ميزات الذكاء الاصطناعي متوقفة: لم يُضبط مفتاح على الخادم بعد.'], ai_banner_btn: ['Set it up', 'اضبطه'],
   /* what people see when an AI request fails; the server copy words some of them for the server (applyPlatformText) */
   ai_daily_limit: ['You have used today’s AI requests. They come back within 24 hours, and the administrator can raise the limit.', 'استخدمتَ طلبات الذكاء الاصطناعي المتاحة لك اليوم، وتعود خلال 24 ساعة، ويمكن للمسؤول رفع الحد.'],
@@ -13718,8 +13722,10 @@ function aiTabHTML() {
 }
 const num0 = x => String(Math.max(0, parseInt(x, 10) || 0));
 function aiSetupBanner() {
-  if (!aiAdminOn() || !window.CF_PLATFORM.config || window.CF_PLATFORM.config.ai) return '';
-  return `<div class="warnbox ai-banner">${icon('alert')}<span>${t('ai_banner')}</span><button class="btn small primary" data-act="ai-open">${t('ai_banner_btn')}</button></div>`;
+  const c = window.CF_PLATFORM && window.CF_PLATFORM.config;
+  if (!aiAdminOn() || !c) return '';
+  const db = c.db === 'temporary' ? `<div class="warnbox ai-banner" role="alert">${icon('alert')}<span>${t('db_temp_banner')}</span></div>` : '';
+  return db + (c.ai ? '' : `<div class="warnbox ai-banner">${icon('alert')}<span>${t('ai_banner')}</span><button class="btn small primary" data-act="ai-open">${t('ai_banner_btn')}</button></div>`);
 }
 Object.assign(ACT, {
   'ai-open'() { S.ui.admin.tab = 'ai'; aiAdmin().at = 0; if (location.hash === '#admin') render(); else location.hash = '#admin'; },
