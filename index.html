@@ -720,6 +720,32 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .st-reply b{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
 .st-reply p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .st-hint{margin:8px 0 0;font-size:13px;color:var(--risk)}
+/* the automatic web search's answer under a sent idea (portal.js), also shown to reviewers on the ideas page */
+.st-ai{margin-top:12px;border:1px solid var(--line);border-inline-start:3px solid var(--ok);border-radius:10px;padding:11px 14px;background:var(--panel);min-width:0}
+.st-ai[data-verdict="similar"]{border-inline-start-color:var(--cyan)}
+.st-ai[data-verdict="exists"]{border-inline-start-color:var(--risk)}
+.st-ai header{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.st-ai h4{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.st-ai h4 .ic{width:16px;height:16px;color:var(--cyan)}
+.st-ai h5{margin:12px 0 6px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.st-ai-sum{margin:8px 0 0;font-size:14.5px;overflow-wrap:anywhere}
+.st-ai-works{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.st-ai-works li{padding-top:9px;border-top:1px solid var(--line);min-width:0}
+.st-ai-works li:first-child{padding-top:0;border-top:0}
+.st-ai-works a{font-weight:600;color:var(--cyan);text-decoration:none;overflow-wrap:anywhere}
+.st-ai-works a:hover{text-decoration:underline}
+.st-ai-works a .ic{width:13px;height:13px;vertical-align:-1px;margin-inline-start:4px}
+.st-ai-works small{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.st-ai-works p{margin:3px 0 0;font-size:13.5px;overflow-wrap:anywhere}
+.st-ai-diff b{font-weight:600;color:var(--muted)}
+.st-ai-tips{margin:0;padding-inline-start:20px;display:grid;gap:5px;font-size:13.5px}
+.st-ai-tips li{overflow-wrap:anywhere}
+.st-ai-note{margin:10px 0 0;font-size:12px;color:var(--faint)}
+.st-ai.pending{display:flex;align-items:center;gap:10px;border-color:var(--cyan);background:var(--cyan-bg)}
+.st-ai.quiet{border-inline-start-color:var(--line2);background:var(--panel2);color:var(--muted)}
+.st-ai.pending p,.st-ai.quiet p{margin:0;font-size:13.5px}
+.st-ai-hint{display:flex;gap:8px;align-items:flex-start;margin:2px 0 10px;font-size:13px;color:var(--muted)}
+.st-ai-hint .ic{width:16px;height:16px;margin-top:2px;color:var(--cyan)}
 .st-modal{width:min(440px,100%)}
 .st-pw{display:grid;gap:12px}
 .st-pw .field input{width:100%;box-sizing:border-box}
@@ -804,6 +830,15 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .perm-empty>.ic{width:36px;height:36px;color:var(--faint);margin-bottom:6px}
 .row-btns.center{justify-content:center}
 .id-card .st-reply{margin-top:12px}
+.id-ai{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.id-ai .st-ai{margin-top:6px;background:var(--panel2)}
+.id-ai-cap{margin:0;font-size:12.5px;color:var(--faint)}
+.id-ai-line{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:var(--muted)}
+.id-ai-line .ic{width:16px;height:16px}
+.id-ai-line.warn{color:var(--risk)}
+.id-ai .row-btns{margin-top:8px}
+.id-auto{display:grid;gap:3px;align-self:center}
+.id-auto small{color:var(--faint);font-size:12px}
 /* resilience: the index ring, weak points and spare parts */
 .rs-hero{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .rs-hero.rs-old{opacity:.8}
@@ -1085,7 +1120,16 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
         preview: 'Preview: this is the page your students see. Sending is turned off in the preview.',
         demo: 'Demo: your idea is saved in this browser, and your supervisor sees it on this device only.',
         err: { bad_title: 'Write a title of at least 3 characters.', bad_description: 'Write a description of at least 20 characters.', ideas_closed: 'Ideas are not being accepted right now.',
-          too_many_ideas: 'You have sent many ideas today. Try again tomorrow.' } } },
+          too_many_ideas: 'You have sent many ideas today. Try again tomorrow.' },
+        sentAi: 'Your idea reached your supervisor. AI is now searching the web for similar work, and its answer will appear below.',
+        aiReady: 'The web search for “{t}” is ready.',
+        ai: { formNote: 'After you send, AI searches the web for work like your idea and answers you here by itself.',
+          pending: 'AI is searching the web for work like your idea. Its answer appears here by itself, usually within a minute.',
+          failed: 'The automatic web search could not finish this time. Your supervisor will still review your idea.',
+          head: 'Automatic web search', verdict: { new: 'No similar work found', similar: 'Similar work found', exists: 'Already done before' },
+          sum: { new: 'The search found no work that does what your idea does.', similar: 'There is work close to your idea. Make clear how yours is different.', exists: 'Something already does what your idea does. Use the suggestions below to make it new.' },
+          works: 'Similar work on the web', diff: 'How yours differs:', tips: 'Ways to make your idea stronger', newTab: '(opens in a new tab)',
+          note: 'Written automatically by AI after a web search (pages checked: {n}). Check the links yourself: your supervisor makes the decision.' } } },
     ar: { signIn: 'تسجيل الدخول', register: 'إنشاء حساب', name: 'الاسم الكامل', institution: 'الجامعة أو المؤسسة', email: 'البريد الإلكتروني', password: 'كلمة المرور',
       instChoose: 'اختر جامعتك أو كليتك', instOther: 'أخرى (اكتب اسمها)', instOtherPh: 'اسم جامعتك أو مؤسستك',
       signInBtn: 'دخول', registerBtn: 'إنشاء الحساب', noAccount: 'مستخدم جديد؟', haveAccount: 'لديك حساب؟', domains: 'استخدم بريدك في: {d}',
@@ -1112,12 +1156,22 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
         preview: 'معاينة: هذه هي الصفحة التي يراها طلابك، والإرسال معطّل في المعاينة.',
         demo: 'نسخة تجريبية: تُحفظ فكرتك في هذا المتصفح، ويراها المشرف على هذا الجهاز فقط.',
         err: { bad_title: 'اكتب عنوانًا من 3 أحرف على الأقل.', bad_description: 'اكتب وصفًا من 20 حرفًا على الأقل.', ideas_closed: 'استقبال الأفكار متوقف حاليًا.',
-          too_many_ideas: 'أرسلت أفكارًا كثيرة اليوم، فحاول غدًا.' } } }
+          too_many_ideas: 'أرسلت أفكارًا كثيرة اليوم، فحاول غدًا.' },
+        sentAi: 'وصلت فكرتك إلى المشرف، ويبحث الذكاء الاصطناعي الآن على الويب عن أعمال مشابهة لها، وسيظهر رده في الأسفل.',
+        aiReady: 'نتيجة البحث عن «{t}» جاهزة.',
+        ai: { formNote: 'بعد الإرسال يبحث الذكاء الاصطناعي على الويب عن أعمال تشبه فكرتك، ويرد عليك هنا تلقائيًا.',
+          pending: 'يبحث الذكاء الاصطناعي على الويب عن أعمال تشبه فكرتك، وسيظهر رده هنا تلقائيًا خلال دقيقة تقريبًا.',
+          failed: 'تعذّر إكمال البحث التلقائي هذه المرة، وسيراجع المشرف فكرتك كالمعتاد.',
+          head: 'البحث التلقائي على الويب', verdict: { new: 'لم يُعثر على عمل مشابه', similar: 'توجد أعمال مشابهة', exists: 'الفكرة منفّذة من قبل' },
+          sum: { new: 'لم يجد البحث عملًا يؤدي ما تؤديه فكرتك.', similar: 'توجد أعمال قريبة من فكرتك، فوضّح ما يميز فكرتك عنها.', exists: 'يوجد عمل يؤدي ما تؤديه فكرتك، فاستعن بالاقتراحات في الأسفل لتجعلها جديدة.' },
+          works: 'أعمال مشابهة على الويب', diff: 'ما يميز فكرتك:', tips: 'اقتراحات لتقوية فكرتك', newTab: '(يفتح في تبويب جديد)',
+          note: 'كتبه الذكاء الاصطناعي تلقائيًا بعد البحث على الويب (الصفحات التي فحصها: {n}). تحقق من الروابط بنفسك، والقرار لمشرفك.' } } }
   };
   const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path class="lg-l" d="M8 9l8 7 8-7M16 16v5.5"/><circle class="lg-a" cx="8" cy="9" r="3.4"/><circle class="lg-a" cx="24" cy="9" r="3.4"/><polygon class="lg-b" points="16,20 20,22.3 20,26.9 16,29.2 12,26.9 12,22.3"/><circle class="lg-c" cx="16" cy="16" r="2.5"/></svg>';
   const ICO = { user: 'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6', key: 'M7.5 10.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M10 15l10-10M15.5 9.5l2.5 2.5M18 7l2.5 2.5',
     logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11', send: 'M4 12l16-8-6 16-3-7zM11 13l9-9', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18',
-    reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2', info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.6v.4', back: 'M10 6l-6 6 6 6M4 12h16', eye: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6a2.8 2.8 0 1 0 0-5.6' };
+    reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2', info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.6v.4', back: 'M10 6l-6 6 6 6M4 12h16', eye: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6a2.8 2.8 0 1 0 0-5.6',
+    search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.3 15.3L20 20', ext: 'M14 4h6v6M20 4l-8.5 8.5M18 13.5V20H4V6h6.5' };
   const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
   /* /students is the students' address; the server sends the same client there */
     function prefs() { try { return JSON.parse(localStorage.getItem('cf.prefs') || 'null') || {}; } catch (e) { return {}; } }
@@ -1184,7 +1238,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
   }
   /* ---------------- the students' page: write an idea, send it, follow its review; nothing else of the platform ---------------- */
   const STAFF = ['admin', 'supervisor'];
-  const ST = { page: { open: true, message: '' }, ideas: [], error: false, flash: '', draft: null, busy: false };
+  const ST = { page: { open: true, message: '', autoSearch: false }, ideas: [], error: false, flash: '', draft: null, busy: false };
   const TONE = { new: 'info', review: 'cyan', accepted: 'ok', changes: 'risk', declined: 'gap' };
   const LIM = { title: 160, description: 6000 };
   /* staff opening /students see a preview with sending turned off */
@@ -1211,7 +1265,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
   }
   async function loadStudent() {
     const [page, mine] = await Promise.all([H().api('GET', '/api/ideas/page'), H().api('GET', '/api/ideas/mine')]);
-    ST.page = { open: page.open !== false, message: String(page.message || '') };
+    ST.page = { open: page.open !== false, message: String(page.message || ''), autoSearch: page.autoSearch === true };
     ST.ideas = (mine && mine.ideas) || [];
   }
   async function showStudent() {
@@ -1220,12 +1274,35 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     catch (e) { if (e.status === 401) { H().reload(); return; } ST.error = true; }
     renderStudent();
   }
+  /* The automatic web search (server only): when a student sends an idea, the server searches the web for work like
+     it and answers on this page by itself. The answer is shown in the language it was written in; a work is listed only
+     when the search returned its page, and every link opens outside the page. */
+  const VERDICT_TONE = { new: 'ok', similar: 'cyan', exists: 'risk' };
+  const webUrl = u => (/^https?:\/\/[^\s]+$/i.test(String(u || '')) ? String(u) : '');
+  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  function searchHTML(ai, L) {
+    if (!ai || !ai.status || ai.status === 'off') return '';
+    const S = TXT[L].st;
+    if (ai.status === 'pending') return `<section class="st-ai pending" role="status"><span class="spin" aria-hidden="true"></span><p>${S.ai.pending}</p></section>`;
+    if (ai.status !== 'done') return `<section class="st-ai quiet"><p>${S.ai.failed}</p></section>`;
+    const r = ai.result || {}, RL = r.lang === 'ar' || r.lang === 'en' ? r.lang : L, A = TXT[RL].st.ai, v = VERDICT_TONE[r.verdict] ? r.verdict : 'new';
+    const works = (Array.isArray(r.similar) ? r.similar : []).filter(w => w && webUrl(w.url));
+    const tips = (Array.isArray(r.suggestions) ? r.suggestions : []).filter(x => typeof x === 'string' && x.trim());
+    return `<section class="st-ai" data-verdict="${v}" lang="${RL}" dir="${RL === 'ar' ? 'rtl' : 'ltr'}">
+      <header><h4>${ic('search')}<span>${A.head}</span></h4><span class="chip ${VERDICT_TONE[v]}">${A.verdict[v]}</span></header>
+      <p class="st-ai-sum" dir="auto">${esc(r.summary || A.sum[v])}</p>
+      ${works.length ? `<h5>${A.works}</h5><ul class="st-ai-works">${works.map(w => `<li><a href="${esc(webUrl(w.url))}" target="_blank" rel="noopener noreferrer"><bdi>${esc(w.title || hostOf(w.url))}</bdi>${ic('ext')}<span class="sr-only">${A.newTab}</span></a> <small dir="ltr">${esc(hostOf(w.url))}</small>${w.what ? `<p dir="auto">${esc(w.what)}</p>` : ''}${w.difference ? `<p class="st-ai-diff"><b>${A.diff}</b> <span dir="auto">${esc(w.difference)}</span></p>` : ''}</li>`).join('')}</ul>` : ''}
+      ${tips.length ? `<h5>${A.tips}</h5><ul class="st-ai-tips">${tips.map(x => `<li dir="auto">${esc(x)}</li>`).join('')}</ul>` : ''}
+      <p class="st-ai-note">${esc(A.note.replace('{n}', nfmt(Math.max(0, +r.checked || 0), RL)))}</p></section>`;
+  }
+  PT.searchHTML = searchHTML;
   function ideaHTML(it, L) {
     const S = TXT[L].st, st = S.status[it.status] ? it.status : 'new';
     return `<article class="st-idea" data-id="${esc(it.id)}" data-status="${st}"><header><h3><bdi>${esc(it.title)}</bdi></h3><span class="chip ${TONE[st]}">${S.status[st]}</span></header>
       <p class="st-date">${esc(S.sentAt.replace('{d}', fdate(it.createdAt, L)))}</p>
       ${it.reply ? `<div class="st-reply"><b>${S.reply}</b><p dir="auto">${esc(it.reply)}</p></div>` : ''}
       ${st === 'changes' ? `<p class="st-hint">${S.changesHint}</p>` : ''}
+      ${searchHTML(it.ai, L)}
       <details><summary>${S.showDesc}</summary><p class="st-desc" dir="auto">${esc(it.description)}</p></details></article>`;
   }
   function renderStudent() {
@@ -1255,6 +1332,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
             <label class="field"><span>${S.ideaTitle}</span><input name="title" type="text" dir="auto" maxlength="${LIM.title}" autocomplete="off" value="${esc(d.title)}" placeholder="${esc(S.ideaTitlePh)}" ${off ? 'disabled' : ''}></label>
             <label class="field"><span>${S.desc}</span><textarea name="description" rows="9" dir="auto" maxlength="${LIM.description}" placeholder="${esc(S.descPh)}" ${off ? 'disabled' : ''}>${esc(d.description)}</textarea></label>
             <div class="st-meta"><span class="hint">${S.tip}</span><span class="st-count" id="st-count" aria-live="polite">${count(d.description.length)}</span></div>
+            ${ST.page.autoSearch ? `<p class="st-ai-hint">${ic('search')}<span>${S.ai.formNote}</span></p>` : ''}
             <p class="form-err" id="st-err" role="alert"></p>
             <div><button class="btn primary lg" type="submit" ${off ? 'disabled' : ''}>${ic('send')}<span>${S.send}</span></button></div>
           </form></section>
@@ -1276,8 +1354,8 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
       if (description.length < 20) { errEl.textContent = S.err.bad_description; form.description.focus(); return; }
       ST.busy = true; btn.disabled = true; btn.lastElementChild.textContent = S.sending;
       try {
-        const it = await H().api('POST', '/api/ideas', { title, description });
-        ST.ideas.unshift(it); ST.draft = { title: '', description: '' }; writeDraft(); ST.flash = S.sent;
+        const it = await H().api('POST', '/api/ideas', { title, description, lang: L });
+        ST.ideas.unshift(it); ST.draft = { title: '', description: '' }; writeDraft(); ST.flash = it.ai && it.ai.status === 'pending' ? S.sentAi : S.sent;
         ST.busy = false; renderStudent();
         const f = document.querySelector('.st-flash'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest' });
       } catch (e) {
@@ -1306,13 +1384,16 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     el.querySelectorAll('.st-idea').forEach(a => { if (open.indexOf(a.dataset.id) >= 0) { const d = a.querySelector('details'); if (d) d.open = true; } });
   }
   /* Live: while the page is in view the student's ideas refresh by themselves every 20 seconds, and at once when it comes
-     back into view, so a decision or a reply from the supervisor appears without reloading */
+     back into view, so a decision or a reply from the supervisor appears without reloading; while the web search for an
+     idea is running, every 5 seconds, so its answer shows as soon as it is ready */
   let stTimer = 0;
-  const stSig = list => (list || []).map(i => [i.id, i.status, i.reviewedAt || '', i.reply || ''].join('\u0001')).join('\u0002');
+  const aiSig = i => (i.ai ? i.ai.status + '@' + (i.ai.at || '') : '');
+  const stSig = list => (list || []).map(i => [i.id, i.status, i.reviewedAt || '', i.reply || '', aiSig(i)].join('\u0001')).join('\u0002');
+  const searching = () => ST.ideas.some(i => i.ai && i.ai.status === 'pending');
   function stSchedule(ms) {
     clearTimeout(stTimer);
     if (stMode() !== 'student' || !document.getElementById('st-mine') || document.hidden) return;
-    stTimer = setTimeout(stPoll, ms != null ? ms : (window.CF_STUDENT_POLL_MS || 20000));
+    stTimer = setTimeout(stPoll, ms != null ? ms : searching() ? (window.CF_STUDENT_AI_POLL_MS || 5000) : (window.CF_STUDENT_POLL_MS || 20000));
   }
   async function stPoll() {
     if (document.hidden || !document.getElementById('st-mine')) return;
@@ -1324,7 +1405,11 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
       if (stSig(list) !== stSig(ST.ideas)) {
         const old = {}, S = TXT[curLang()].st;
         ST.ideas.forEach(i => { old[i.id] = i; });
-        list.forEach(i => { const o = old[i.id]; if (o && (o.status !== i.status || (o.reply || '') !== (i.reply || ''))) toast(S.reviewed.replace('{t}', i.title), 'ok'); });
+        list.forEach(i => {
+          const o = old[i.id];
+          if (o && (o.status !== i.status || (o.reply || '') !== (i.reply || ''))) toast(S.reviewed.replace('{t}', i.title), 'ok');
+          if (o && o.ai && o.ai.status === 'pending' && i.ai && i.ai.status === 'done') toast(S.aiReady.replace('{t}', i.title), 'ok');
+        });
         ST.ideas = list; renderMine();
       }
     }
@@ -13049,15 +13134,17 @@ function ideasBadge() {
 /* Live, on the server: while the platform is open the list refreshes by itself, every 15 seconds when this tab is in view
    and every 4 minutes when it is not, which also keeps a free server from going to sleep through a fair. New ideas are
    announced and marked; the page is never redrawn while someone is typing in it, only once they stop. */
-const IDEAS_LIVE = { visible: 15000, hidden: 240000, fresh: 120000 };
+const IDEAS_LIVE = { visible: 15000, hidden: 240000, fresh: 120000, searching: 5000 };
 let ideasTimer = 0;
 const ideasLive = () => ideasStaff() && !demoMode();
-const ideasSig = list => (list || []).map(i => [i.id, i.status, i.reviewedAt || '', (i.reply || '').length].join(':')).join('|');
+const ideasSig = list => (list || []).map(i => [i.id, i.status, i.reviewedAt || '', (i.reply || '').length, i.ai ? i.ai.status + '@' + (i.ai.at || '') : ''].join(':')).join('|');
+const ideasSearching = () => ((S.ui.ideas && S.ui.ideas.list) || []).some(i => i.ai && i.ai.status === 'pending');
 const typingHere = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !!a.closest('#main'); };
 function scheduleIdeas(ms) {
   clearTimeout(ideasTimer);
   if (!ideasLive()) return;
-  ideasTimer = setTimeout(pollIdeas, ms != null ? ms : document.hidden ? IDEAS_LIVE.hidden : (window.CF_IDEAS_POLL_MS || IDEAS_LIVE.visible));
+  ideasTimer = setTimeout(pollIdeas, ms != null ? ms : document.hidden ? IDEAS_LIVE.hidden
+    : ideasSearching() ? (window.CF_IDEAS_AI_POLL_MS || IDEAS_LIVE.searching) : (window.CF_IDEAS_POLL_MS || IDEAS_LIVE.visible));
 }
 async function pollIdeas() {
   const s = ideasState();
@@ -13103,10 +13190,27 @@ function ideasPagePanel(s) {
     <div class="id-form">
       <label class="tog id-open"><input type="checkbox" data-on="idp-open" ${pg.open ? 'checked' : ''}><span>${t('id_open')}</span></label>
       <label class="field"><span>${t('id_signup')}</span><select data-on="idp-signup">${['open', 'approve', 'closed'].map(k => `<option value="${k}" ${pg.signup === k ? 'selected' : ''}>${t('id_su_' + k)}</option>`).join('')}</select></label>
-      ${demoMode() ? '' : `<label class="field"><span>${t('id_newrole')}</span><select data-on="idp-role">${['ideas', 'student'].map(k => `<option value="${k}" ${pg.newRole === k ? 'selected' : ''}>${t('id_nr_' + k)}</option>`).join('')}</select>${pg.newRole === 'student' ? `<small class="id-nr-note">${t('id_nr_note')}</small>` : ''}</label>`}
+      ${demoMode() ? '' : `<label class="field"><span>${t('id_newrole')}</span><select data-on="idp-role">${['ideas', 'student'].map(k => `<option value="${k}" ${pg.newRole === k ? 'selected' : ''}>${t('id_nr_' + k)}</option>`).join('')}</select>${pg.newRole === 'student' ? `<small class="id-nr-note">${t('id_nr_note')}</small>` : ''}</label>
+      <div class="id-auto"><label class="tog"><input type="checkbox" data-on="idp-auto" ${pg.autoSearch !== false ? 'checked' : ''}><span>${t('id_auto')}</span></label><small>${t(ideaSearchReady() ? 'id_auto_note' : 'id_auto_noai')}</small></div>`}
       <label class="field id-msg"><span>${t('id_msg')}</span><textarea rows="3" dir="auto" maxlength="2000" data-in="idp-msg" placeholder="${esc(t('id_msg_ph'))}">${esc(pg.message || '')}</textarea><small>${t('id_msg_note')}</small></label>
     </div>
     <div class="row-btns"><button class="btn primary" data-act="idp-save">${t('id_save_page')}</button>${can('students') ? `<button class="btn ghost" data-act="ideas-accounts">${icon('user')}<span>${t('id_accounts')}</span></button>` : ''}</div></section>`;
+}
+/* The automatic web search for each idea (server only, portal.js): reviewers see what the student was answered, why a
+   search did not run or finish, and can run it again */
+const ideaSearchReady = () => !!(window.CF_PLATFORM && window.CF_PLATFORM.config && window.CF_PLATFORM.config.ai && window.CF_PLATFORM.config.webSearch);
+function ideaSearchHTML(it) {
+  const P = window.CF_PORTAL, ai = it.ai, st = ai && ai.status;
+  if (demoMode() || !window.CF_PLATFORM || !P || !P.searchHTML || (!ai && !ideaSearchReady())) return '';
+  const run = can('ideas_review') && ideaSearchReady() && st !== 'pending'
+    ? `<button class="btn small ghost" data-act="idea-search" data-id="${esc(it.id)}">${icon('search')}<span>${t(st === 'done' ? 'id_ai_again' : 'id_ai_run')}</span></button>` : '';
+  const code = ai && ai.result && ai.result.code;
+  const body = st === 'done' ? `<p class="id-ai-cap">${t('id_ai_shown')}</p>${P.searchHTML(ai, S.lang)}`
+    : st === 'pending' ? `<p class="id-ai-line" role="status"><span class="spin" aria-hidden="true"></span><span>${t('id_ai_pending')}</span></p>`
+    : st === 'off' ? `<p class="id-ai-line">${icon('alert')}<span>${t(code === 'daily_total' ? 'id_ai_off_daily_total' : 'id_ai_off_daily_limit')}</span></p>`
+    : st ? `<p class="id-ai-line warn">${icon('alert')}<span>${t('id_ai_failed', { c: esc(aiCodeLabel(code || 'failed')) })}</span></p>`
+    : `<p class="id-ai-line">${icon('search')}<span>${t('id_ai_none')}</span></p>`;
+  return `<div class="id-ai">${body}${run ? `<div class="row-btns">${run}</div>` : ''}</div>`;
 }
 function ideaCardHTML(it, s) {
   const ed = s.edit[it.id] || {}, st = ed.status || it.status, reply = ed.reply !== undefined ? ed.reply : (it.reply || ''), a = it.author || {};
@@ -13118,6 +13222,7 @@ function ideaCardHTML(it, s) {
       <div class="id-chips">${fresh ? chip(t('id_just'), 'cyan') : ''}${chip(t('idst_' + it.status), IDEA_TONE[it.status] || 'info')}</div></header>
     <p class="id-desc" dir="auto">${esc(long && !open ? it.description.slice(0, 700).replace(/\s+\S*$/, '') + '…' : it.description)}</p>
     ${long ? `<button class="linkish small" data-act="idea-more" data-id="${esc(it.id)}">${t(open ? 'id_less' : 'id_more')}</button>` : ''}
+    ${ideaSearchHTML(it)}
     ${can('ideas_review') ? `<div class="id-review"><label class="field"><span>${t('id_status')}</span><select data-on="idea-status" data-id="${esc(it.id)}">${IDEA_ST.map(k => `<option value="${k}" ${st === k ? 'selected' : ''}>${t('idst_' + k)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('id_reply')}</span><textarea rows="2" dir="auto" maxlength="4000" data-in="idea-reply" data-id="${esc(it.id)}" placeholder="${esc(t('id_reply_ph'))}">${esc(reply)}</textarea></label></div>`
       : it.reply ? `<div class="st-reply"><b>${t('id_reply')}</b><p dir="auto">${esc(it.reply)}</p></div>` : ''}
@@ -13191,13 +13296,26 @@ Object.assign(ACT, {
     el.disabled = true;
     try {
       const body = { open: !!pg.open, message: String(pg.message || ''), signup: pg.signup };
-      if (!demoMode()) body.newRole = pg.newRole === 'student' ? 'student' : 'ideas';
+      if (!demoMode()) { body.newRole = pg.newRole === 'student' ? 'student' : 'ideas'; body.autoSearch = pg.autoSearch !== false; }
       s.page = await portalApi()('PUT', '/api/admin/student-page', body);
       s.pageEdit = null; toast(t('id_page_saved'), 'ok');
     } catch (e) { toast(t('acc_err_gen'), 'warn'); }
     el.disabled = false; render();
   },
   'idea-more'(el) { const s = ideasState(); s.more[el.dataset.id] = !s.more[el.dataset.id]; render(); },
+  async 'idea-search'(el) {
+    const it = ideaById(el.dataset.id);
+    if (!it) return;
+    el.disabled = true;
+    try {
+      const r = await portalApi()('POST', '/api/admin/ideas/' + encodeURIComponent(it.id) + '/search', {});
+      Object.assign(it, r); toast(t('id_ai_started'), 'ok');
+    } catch (e) {
+      const k = { web_setting_off: 'id_ai_web_off', sampling_disabled: 'id_auto_noai', too_many_attempts: 'ai_code_too_many_attempts' }[e.code];
+      toast(k ? t(k) : e.code ? claudeErrText(e.code) : t('id_ai_err'), 'warn');
+    }
+    render(); scheduleIdeas();
+  },
   async 'idea-save'(el) {
     const s = ideasState(), it = ideaById(el.dataset.id);
     if (!it) return;
@@ -13235,12 +13353,30 @@ Object.assign(ON, {
   'idp-open'(el) { const s = ideasState(); s.pageEdit = Object.assign({}, s.page || {}, s.pageEdit || {}, { open: el.checked }); },
   'idp-signup'(el) { const s = ideasState(); s.pageEdit = Object.assign({}, s.page || {}, s.pageEdit || {}, { signup: el.value }); },
   'idp-role'(el) { const s = ideasState(); s.pageEdit = Object.assign({}, s.page || {}, s.pageEdit || {}, { newRole: el.value }); render(); },
+  'idp-auto'(el) { const s = ideasState(); s.pageEdit = Object.assign({}, s.page || {}, s.pageEdit || {}, { autoSearch: el.checked }); },
   'idea-status'(el) { const s = ideasState(); s.edit[el.dataset.id] = Object.assign(s.edit[el.dataset.id] || {}, { status: el.value }); }
 });
 Object.assign(IN, {
   'idp-msg'(el) { const s = ideasState(); s.pageEdit = Object.assign({}, s.page || {}, s.pageEdit || {}, { message: el.value }); },
   'idea-reply'(el) { const s = ideasState(); s.edit[el.dataset.id] = Object.assign(s.edit[el.dataset.id] || {}, { reply: el.value }); },
   'ideas-q'(el) { const s = ideasState(); s.q = el.value; const b = $('#ideas-body'); if (b && s.list) b.innerHTML = ideasListHTML(s); }
+});
+ICONS.search = ICONS.search || 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.3 15.3L20 20';
+Object.assign(L.S, {
+  id_auto: ['Search the web for each new idea and answer the student by itself (AI)', 'البحث على الويب عن كل فكرة جديدة والرد على الطالب تلقائيًا (ذكاء اصطناعي)'],
+  id_auto_note: ['Each search counts toward the daily AI limits under Admin, AI connection.', 'يُحسب كل بحث ضمن الحدود اليومية للذكاء الاصطناعي في «الإدارة» ثم «اتصال الذكاء الاصطناعي».'],
+  id_auto_noai: ['Works once the AI connection and web search are on, under Admin, AI connection.', 'يعمل بعد تشغيل اتصال الذكاء الاصطناعي والبحث على الويب من «الإدارة» ثم «اتصال الذكاء الاصطناعي».'],
+  id_ai_shown: ['Automatic web search: what the student sees', 'البحث التلقائي على الويب: ما يراه الطالب'],
+  id_ai_pending: ['AI is searching the web for this idea. Its answer appears here and on the student’s page by itself.', 'يبحث الذكاء الاصطناعي على الويب عن هذه الفكرة، وسيظهر رده هنا وفي صفحة الطالب تلقائيًا.'],
+  id_ai_failed: ['The automatic web search did not finish ({c}). The student was told their idea will still be reviewed.', 'لم يكتمل البحث التلقائي على الويب ({c})، وأُبلغ الطالب أن فكرته ستُراجع كالمعتاد.'],
+  id_ai_off_daily_limit: ['Not searched automatically: the student had reached the daily AI limit.', 'لم يُبحث عنها تلقائيًا: كان الطالب قد بلغ الحد اليومي للذكاء الاصطناعي.'],
+  id_ai_off_daily_total: ['Not searched automatically: the server had reached its daily AI limit.', 'لم يُبحث عنها تلقائيًا: كان الخادم قد بلغ حده اليومي للذكاء الاصطناعي.'],
+  id_ai_none: ['Not searched on the web yet.', 'لم يُبحث عنها على الويب بعد.'],
+  id_ai_run: ['Search the web', 'ابحث على الويب'], id_ai_again: ['Search again', 'ابحث مجددًا'],
+  id_ai_started: ['Searching the web. The answer appears on this card and on the student’s page.', 'بدأ البحث على الويب، وسيظهر الرد في هذه البطاقة وفي صفحة الطالب.'],
+  id_ai_err: ['The search could not start.', 'تعذّر بدء البحث.'],
+  id_ai_web_off: ['Web search is turned off under Admin, AI connection.', 'البحث على الويب متوقف في «الإدارة» ثم «اتصال الذكاء الاصطناعي».'],
+  ai_lbl_bad_answer: ['Unreadable answer', 'رد غير مقروء']
 });
 /* what a new account can do: send ideas only, or use the whole platform (a fair's judges try everything, AI included) */
 Object.assign(L.S, {
