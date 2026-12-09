@@ -17303,10 +17303,11 @@ ACT.textsize = el => { try { localStorage.setItem('cf.textSize', el.dataset.v); 
 /* ---- the features page ---- */
 const FEATURES = {
   students: { href: () => (window.CF_PLATFORM ? '/students' : demoMode() ? '#students' : ''), items: [
-    ['Send an idea with its field, team and links', 'إرسال الفكرة مع مجالها وفريقها وروابطها', 1], ['A meter that shows how complete the idea is', 'مؤشر يوضح مدى اكتمال الفكرة', 1],
+    ['The idea’s field', 'مجال الفكرة', 1], ['Team members on the idea', 'أعضاء الفريق في الفكرة', 1], ['Links with the idea: a sketch, a video, a document', 'روابط مع الفكرة: رسم أو فيديو أو مستند', 1],
+    ['A meter that shows how complete the idea is', 'مؤشر يوضح مدى اكتمال الفكرة', 1],
     ['An AI coach: what the idea says well, what it lacks, clearer titles', 'مساعد بالذكاء الاصطناعي: نقاط القوة وما ينقص الفكرة وعناوين أوضح', 1],
     ['AI searches the web for each idea and answers within a minute, keeping only links it found', 'يبحث الذكاء الاصطناعي على الويب عن كل فكرة ويرد خلال دقيقة، ولا يُبقي إلا الروابط التي وجدها', 0],
-    ['Edit an idea before review, or resubmit it after changes, with earlier versions kept', 'تعديل الفكرة قبل المراجعة أو إعادة إرسالها بعد التعديل، مع حفظ النسخ السابقة', 1],
+    ['Edit an idea before the supervisor decides', 'تعديل الفكرة قبل قرار المشرف', 1], ['Resubmit an idea after “needs changes”, with earlier versions kept', 'إعادة إرسال الفكرة بعد «تحتاج تعديلًا» مع حفظ النسخ السابقة', 1],
     ['Withdraw an idea', 'سحب الفكرة', 1], ['Messages with the supervisor under each idea', 'محادثة مع المشرف تحت كل فكرة', 1], ['Notifications of decisions, replies, messages and search results', 'إشعارات بالقرارات والردود والرسائل ونتائج البحث', 1],
     ['A deadline with a live countdown', 'آخر موعد للتقديم مع عدّ تنازلي مباشر', 1], ['Print an idea with its review and web search', 'طباعة الفكرة مع مراجعتها ونتيجة البحث', 1] ] },
   staff: { href: () => (portalApi() ? '#ideas' : ''), items: [
