@@ -83,6 +83,10 @@ A smart bilingual (Arabic and English) university platform that helps students t
 - في «مشروع جديد» وفي إنشاء حساب الطالب تُختار الجامعة أو الكلية من قائمة بمؤسسات التعليم العالي في سلطنة عُمان (42 خيارًا: الجامعات الحكومية مع فروع جامعة التقنية والعلوم التطبيقية، والكليات والأكاديميات الحكومية، والجامعات الخاصة، والكليات الخاصة)، ويُكتب أي اسم آخر تحت «أخرى». ويملأ الاختيار الدولة بعُمان، ويظهر الاسم بلغة الصفحة.
 - In New project and the students' sign-up, the university or college is chosen from a list of Oman's higher education institutions (42 choices: public universities with the branches of the University of Technology and Applied Sciences, public colleges and academies, private universities and private colleges); any other name is typed under Other. A choice fills in Oman as the country, and the name shows in the page's language.
 
+## التطبيق على الجوال / The app on phones
+- رابط واحد لتثبيت المنصة كتطبيق: `https://campusforge-ai.onrender.com/app`. تعرف الصفحة نوع الجهاز (أندرويد أو آيفون أو آيباد أو كمبيوتر) والمتصفح، وتعرض طريقة التثبيت المناسبة له، وفي هذا الموقع زر «حمّل التطبيق» في أعلى الصفحة الرئيسية.
+- One link installs the platform as an app: `https://campusforge-ai.onrender.com/app`. It finds the visitor's device (Android, iPhone, iPad or computer) and browser and shows how to install there; this site's home page has a "Get the app" button at the top.
+
 ## صفحة الطلاب التجريبية / Students' page (demo)
 - رابط الطلاب: رابط الموقع مع ‎`#students`‎ في آخره، مثل `https://khmbader17-gif.github.io/CampusForge-AI/#students`.
 - من صفحة «أفكار الطلاب» ينشئ المسؤول حسابات الطلاب (أو حساب طالب تجريبي جاهز)، ويفتح استقبال الأفكار أو يغلقه، ويكتب رسالة للطلاب، ويراجع الأفكار ويرد عليها.

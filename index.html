@@ -1431,6 +1431,13 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .id-qr p{margin:0;font-size:13px;color:var(--muted)}
 .rail-size{display:flex;align-items:center;gap:8px;margin:10px 12px 0;font-size:12.5px;color:var(--muted)}
 .rail-size .seg button{min-width:34px}
+/* the app's download page (/app): in the rail, under the sign-in card, on the landing page */
+.rail a.rail-app{margin:12px 0 0;border:1px dashed var(--line2);color:var(--text)}
+.rail a.rail-app .ic{color:var(--cyan)}
+.auth-wrap{align-content:center}
+.auth-app{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-size:14px;font-weight:500;box-shadow:var(--shadow)}
+.auth-app:hover{border-color:var(--cyan)}
+.auth-app .ic,.lp-app .ic,.st-app-link .ic{color:var(--cyan)}
 /* the features page (app-show.js) */
 .ft-count{margin:0 0 12px;font-size:15px;font-weight:700}
 .ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
@@ -1533,7 +1540,10 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
           note: 'كتبه الذكاء الاصطناعي تلقائيًا بعد البحث على الويب (الصفحات التي فحصها: {n}). تحقق من الروابط بنفسك، والقرار لمشرفك.' } } }
   };
   /* the students' page, version 2: what a student adds to an idea and does with it after sending */
+  Object.assign(TXT.en, { getApp: 'Get the app on your phone' });
+  Object.assign(TXT.ar, { getApp: 'حمّل التطبيق على جوالك' });
   Object.assign(TXT.en.st, {
+    getApp: 'Get the app',
     field: 'Field of the idea', fieldChoose: 'Choose a field',
     fields: { software: 'Software & AI', electronics: 'Electrical & electronics', mechanical: 'Mechanical & robotics', civil: 'Civil & architecture', chemical: 'Chemistry & materials',
       health: 'Health & biomedical', energy: 'Energy & environment', business: 'Business & society', other: 'Other' },
@@ -1558,6 +1568,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     print: 'Print', printH: 'Project idea', printBy: 'Student: {n}', printOn: 'Printed {d}'
   });
   Object.assign(TXT.ar.st, {
+    getApp: 'حمّل التطبيق',
     field: 'مجال الفكرة', fieldChoose: 'اختر المجال',
     fields: { software: 'البرمجيات والذكاء الاصطناعي', electronics: 'الكهرباء والإلكترونيات', mechanical: 'الميكانيكا والروبوتات', civil: 'الهندسة المدنية والعمارة', chemical: 'الكيمياء والمواد',
       health: 'الصحة والطب الحيوي', energy: 'الطاقة والبيئة', business: 'الأعمال والمجتمع', other: 'أخرى' },
@@ -1596,6 +1607,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
     search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.3 15.3L20 20', ext: 'M14 4h6v6M20 4l-8.5 8.5M18 13.5V20H4V6h6.5',
     plus: 'M12 5v14M5 12h14', dot: 'M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5', clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3.5 2',
     edit: 'M4 20h4L18.5 9.5l-4-4L4 16zM13 7l4 4', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',
+    phone: 'M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3',
     chat: 'M4 5h16v11H9l-5 4z', bell: 'M6 16v-5a6 6 0 1 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',
     spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z' };
   const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
@@ -1613,6 +1625,9 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
   }
   let FORCED = null;
   const curLang = () => FORCED || lang();
+  /* opened from the home screen as an installed app: no link to install it again */
+  const installed = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  const installHref = () => (H().installHref && !installed() ? H().installHref : '');
   function applySavedTheme() { const x = prefs(); if (x.theme === 'dark' || x.theme === 'light') document.documentElement.setAttribute('data-theme', x.theme); }
   /* variant 'staff': the supervisors' sign-in of the demonstration (on the server, supervisors use the main sign-in) */
   function renderAuth(mode, variant) {
@@ -1639,7 +1654,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
         <p class="form-err" id="auth-err" role="alert"></p><button class="btn primary lg" type="submit">${mode === 'register' ? T.registerBtn : T.signInBtn}</button></form>
       ${staff ? `<p class="auth-switch"><a class="linkish" href="${esc(H().appHref || '/')}">${T.staffBack}</a></p>` : c.allowSignup ? `<p class="auth-switch">${mode === 'register' ? T.haveAccount : T.noAccount} <button class="linkish" id="auth-mode" type="button">${mode === 'register' ? T.signInBtn : T.registerBtn}</button></p>` : portal ? `<p class="auth-switch">${T.askAccount}</p>` : ''}
       ${mode === 'register' && c.allowedDomains && c.allowedDomains.length ? `<p class="hint">${esc(T.domains.replace('{d}', c.allowedDomains.join(', ')))}</p>` : ''}
-    </div></div>`;
+    </div>${installHref() ? `<a class="auth-app" href="${esc(installHref())}">${ic('phone')}<span>${T.getApp}</span></a>` : ''}</div>`;
     document.getElementById('auth-lang').addEventListener('click', () => { switchLang(); renderAuth(mode, variant); });
     const pick = document.getElementById('auth-inst');
     if (pick) pick.addEventListener('change', () => { const o = pick.form.querySelector('[name="institution_other"]'); o.hidden = pick.value !== 'other'; if (!o.hidden) o.focus(); });
@@ -2008,6 +2023,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
         <button class="btn small ghost" type="button" data-st="lang" lang="${L === 'ar' ? 'en' : 'ar'}">${L === 'ar' ? 'English' : 'عربي'}</button>
         ${mode === 'student' ? bellHTML(L) : ''}
         ${H().me && H().me.name ? `<span class="st-who">${ic('user')}<bdi>${esc(H().me.name)}</bdi></span>` : ''}
+        ${installHref() ? `<a class="icon-btn st-app-link" href="${esc(installHref())}" aria-label="${S.getApp}" title="${S.getApp}">${ic('phone')}</a>` : ''}
         <button class="icon-btn" type="button" data-st="pw" aria-label="${S.pw}" title="${S.pw}">${ic('key')}</button>
         <button class="icon-btn" type="button" data-st="out" aria-label="${S.signOut}" title="${S.signOut}">${ic('logout')}</button></header>
       <main class="st-main" id="main">
@@ -11527,6 +11543,7 @@ function landingHTML() {
     ${serverUrl() ? `<span class="lp-demo"><a class="btn ghost small" href="${esc(serverUrl())}/students">${t('lp_students_live')}</a><a class="btn ghost small" href="${esc(serverUrl())}/">${t('lp_staff_live')}</a></span>`
       : demoMode() && isOwner() ? `<span class="lp-demo"><a class="btn ghost small" href="#students">${t('lp_students')}</a><a class="btn ghost small" href="#supervisor">${t('lp_staff')}</a></span>` : ''}
     ${typeof statsHref === 'function' && statsHref() ? `<a class="btn ghost small" href="${esc(statsHref())}">${t('lp_live')}</a>` : ''}
+    ${typeof appHref === 'function' && appHref() ? `<a class="btn ghost small lp-app" href="${esc(appHref())}">${icon('phone')}${t('app_get')}</a>` : ''}
     <a class="btn ghost small" href="#dashboard">${t('open_app')}</a>
   </header>
   <section class="hero">
@@ -17276,17 +17293,25 @@ Object.assign(L.S, {
   ft_g_show: ['For a fair', 'للعرض في الملتقيات'], ft_g_core: ['Project engineering and research', 'هندسة المشاريع والبحث'],
   ts_label: ['Text size', 'حجم الخط'], ts_0: ['Normal text', 'خط عادي'], ts_1: ['Larger text', 'خط أكبر'], ts_2: ['Largest text', 'أكبر خط'],
   lp_live: ['Live statistics', 'إحصائيات مباشرة'],
+  app_get: ['Get the app', 'حمّل التطبيق'], app_get_t: ['Install CampusForge AI on a phone or a computer', 'ثبّت CampusForge AI على الجوال أو الكمبيوتر'],
   id_qr: ['QR code of the students’ page', 'رمز QR لصفحة الطلاب'], id_qr_p: ['Students scan it to open their page on their phones. Show it on a screen with', 'يمسحه الطلاب ليفتحوا صفحتهم من جوالاتهم، واعرضه على شاشة عبر'],
   id_live_screen: ['the live statistics', 'الإحصائيات المباشرة']
 });
 ICONS.star = ICONS.star || 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z';
 ICONS.screen = ICONS.screen || 'M3 4h18v12H3zM8 20h8M12 16v4';
+ICONS.phone = ICONS.phone || 'M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3';
 ROUTES.splice(ROUTES.indexOf('engine'), 0, 'features');
 NAV.splice(NAV.findIndex(x => x[0] === 'engine'), 0, ['features', 'star']);
 const NO_BAR = typeof NO_PROJECT_BAR === 'object' ? NO_PROJECT_BAR : null;
 if (NO_BAR) NO_BAR.features = true;
 
 /* the live statistics address: this server's, the shared server's, or the demonstration in this browser */
+/* the app's download page (pwa/install.html on the server): this server's, or the shared server's; none in a demonstration.
+   Opened from the home screen as an installed app, there is nothing more to install. */
+function appHref() {
+  try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return ''; } catch (e) { /* older browsers */ }
+  return window.CF_PLATFORM ? '/app' : serverUrl() ? serverUrl() + '/app' : '';
+}
 function statsHref() { return window.CF_PLATFORM ? '/stats' : serverUrl() ? serverUrl() + '/stats' : demoMode() ? '#stats' : ''; }
 
 /* ---- text size, for every page of this browser (the students' page and the live screen too) ---- */
@@ -17296,7 +17321,7 @@ function applyTextSize() { if (document.body) document.body.style.zoom = textSiz
 if (document.body) applyTextSize(); else document.addEventListener('DOMContentLoaded', applyTextSize);
 function railExtras() {
   const z = textSize();
-  return `<div class="rail-size"><span>${t('ts_label')}</span><div class="seg small" role="group" aria-label="${esc(t('ts_label'))}">${TEXT_SIZES.map((v, n) => `<button data-act="textsize" data-v="${v}" aria-pressed="${z === v}" title="${esc(t('ts_' + n))}" aria-label="${esc(t('ts_' + n))}">${['A', 'A+', 'A++'][n]}</button>`).join('')}</div></div>`;
+  return (appHref() ? `<a class="rail-app" href="${esc(appHref())}" title="${esc(t('app_get_t'))}">${icon('phone')}<span>${t('app_get')}</span></a>` : '') + `<div class="rail-size"><span>${t('ts_label')}</span><div class="seg small" role="group" aria-label="${esc(t('ts_label'))}">${TEXT_SIZES.map((v, n) => `<button data-act="textsize" data-v="${v}" aria-pressed="${z === v}" title="${esc(t('ts_' + n))}" aria-label="${esc(t('ts_' + n))}">${['A', 'A+', 'A++'][n]}</button>`).join('')}</div></div>`;
 }
 ACT.textsize = el => { try { localStorage.setItem('cf.textSize', el.dataset.v); } catch (e) { /* this visit only */ } applyTextSize(); render(); };
 
@@ -17322,6 +17347,7 @@ const FEATURES = {
     ['References in IEEE or APA, with global discovery’s works in one click', 'المراجع بصيغة IEEE أو APA، مع أعمال الاكتشاف الدولي بنقرة', 1], ['Risk register with a risk matrix', 'سجل المخاطر مع مصفوفة المخاطر', 1],
     ['Work log with hours by member and by week', 'سجل العمل مع الساعات حسب العضو والأسبوع', 1], ['A printable A3 poster made from the project', 'ملصق A3 للطباعة يُنشأ من المشروع', 1], ['AI abstract, 30-second pitch, tagline and keywords', 'ملخص وعرض في 30 ثانية وشعار وكلمات مفتاحية بالذكاء الاصطناعي', 1] ] },
   show: { href: () => statsHref(), items: [
+    ['The platform as an app on Android, iPhone and computers, from one link that knows the device', 'المنصة كتطبيق على أندرويد وآيفون والكمبيوتر، من رابط واحد يعرف نوع الجهاز', 1],
     ['A live statistics screen for anyone, with no sign-in', 'شاشة إحصائيات مباشرة للجميع دون تسجيل دخول', 1], ['A QR code to the students’ page', 'رمز QR لصفحة الطلاب', 1], ['Presentation mode with slides that move on by themselves', 'وضع عرض بشرائح تتقدم تلقائيًا', 1],
     ['This features page', 'صفحة الميزات هذه', 1], ['Text size for every page', 'حجم الخط لكل الصفحات', 1], ['Arabic and English, light and dark', 'العربية والإنجليزية، والوضع الفاتح والداكن', 0] ] },
   core: { href: () => (can('projects') ? '#dashboard' : ''), items: [
